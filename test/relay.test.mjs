@@ -151,3 +151,31 @@ test('panel | portable save and open retain the current game independently',asyn
   assert.match(await source(),/localStorage.setItem\(localKey,pack\(state\)\)/);
   assert.match(await html(),/id="open" type="file"/);
 });
+
+const panelSource=()=>readFile(new URL('../src/panel.mjs',import.meta.url),'utf8');
+test('panel | evidence, ticket and relay workspaces each get their own page section',async()=>{
+  const content=await html();
+  for (const id of ['evidence-grid','diagnosis','route-list','ticket-hooks','relay-report','right-order']){
+    assert.match(content,new RegExp(`id="${id}"`));
+  }
+});
+test('panel | evidence seeds only probe reads and never the selected rack name',async()=>{
+  assert.match(await panelSource(),/evidence=evidenceFromReadings\(state\.readings\)/);
+});
+test('panel | route planning runs on detached copies and real tickets advance separately',async()=>{
+  const code=await panelSource();
+  assert.match(code,/planRoutes\(state\.id\)/);
+  assert.match(code,/ticket=advanceTicket\(ticket,hook\)/);
+  assert.match(code,/openTicket\(state\.id,route\.route/);
+});
+test('panel | relay building uses the finished short ticket and the independently read right order',async()=>{
+  const code=await panelSource();
+  assert.match(code,/buildRelay\(source,readRightOrder\(\)\)/);
+  assert.match(code,/buildPartialRelay\(source,known,unknown\)/);
+});
+test('panel | evidence, ticket and relay each persist under their own storage key',async()=>{
+  const code=await panelSource();
+  assert.match(code,/const evidenceKey='seal-hangers\/evidence'/);
+  assert.match(code,/const ticketKey='seal-hangers\/ticket'/);
+  assert.match(code,/const relayKey='seal-hangers\/relay'/);
+});

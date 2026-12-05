@@ -10,4 +10,36 @@ An empty hand ends the round. Test a notch to read whether a tag fits a hook.
 The count photo summarizes counts and the number of occupied hooks.
 Use the buttons to export the native photo and CSV records or save a board.
 
+Evidence tray and diagnosis
+  The Linen and Lichen starting count photos are byte-identical, so a photo
+  alone never names the rack. Record independent real notch values in the
+  evidence tray (a blank cell is pending; measured fit and measured block are
+  stored separately). A re-read that contradicts a measured value is rejected
+  and logged, never overwriting it. Import/export a probe CSV or save the
+  tray. The diagnosis keeps every original rack that still explains the
+  readings, reports the Lichen A/B/C vs hooks 1/2 obstruction certificate,
+  and gives a real one-tag-per-hook full placement for the completable rack.
+
+Competition tickets
+  Plan routes on a detached copy, so previews never consume a real move.
+  The planner returns the nondominated (moves, seal breaks) routes: the short
+  route hooks 1 then 7 (2 moves, one old-wax break) and the seal-preserving
+  route hooks 2, 4, 5, 7 (4 moves, seal intact). Opening a ticket runs the
+  plan on a real board; an off-route or non-fitting hook moves nothing.
+  Save mid-ticket and reopen on a new page (the seal route after hooks 2, 4
+  reopens with D in hand and the wax intact). Each ticket file independently
+  recalls its own hand, moves and seal record.
+
+Two-layer relay board
+  Build the relay from a genuinely full short ticket. Each left label A..G
+  wires to the actual hook its tag hangs on; upstream tags are never
+  reordered. Same-layer wires cannot cross, the two different layers may.
+  Right order 1,2,4,3,5,6,7 fits two layers ({A,B,C,G} and {D,E,F}); identity
+  order 1,2,3,4,5,6,7 is blocked because C, D, E cross pairwise. With only the
+  adjacent middle ends read and no top/bottom order, both orders are kept as
+  candidates until this station supplies the deciding read. Wrong tags,
+  missing hook ends and boards that are not genuinely full fail separately;
+  an unmade layer is never reported as installed. Relay files export and
+  reopen with their layers and install state.
+
 Run local checks with node --test.

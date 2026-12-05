@@ -8,5 +8,43 @@
 </section>
 <section class="tests" aria-label="Compatibility probes"><div class="line"><h2>Test notches</h2><button id="export-probes">Probe CSV</button></div><div id="probe-grid"></div></section>
 <section class="history" aria-label="Move history"><div class="line"><h2>Move history</h2><button id="export-moves">Move CSV</button></div><div class="wrap"><table><thead><tr><th>Move</th><th>Hook</th><th>Hung</th><th>Displaced</th><th>Wax</th></tr></thead><tbody id="move-rows"></tbody></table></div></section>
+
+<section class="evidence" aria-label="Independent evidence and rack diagnosis">
+  <div class="line"><h2>Evidence tray &amp; rack diagnosis</h2><div class="row">
+    <button id="evidence-from-board">Seed from probe reads</button>
+    <button id="export-evidence">Evidence CSV</button>
+    <button id="save-evidence">Save evidence</button>
+    <label class="file">Open evidence<input id="open-evidence" type="file" accept=".json,application/json"></label>
+    <label class="file">Import probe CSV<input id="import-evidence-csv" type="file" accept=".csv,text/csv"></label>
+  </div></div>
+  <p id="evidence-help">Pending cells are blank; measured fits and blocks are kept apart. No rack name or filename is used.</p>
+  <div id="evidence-grid"></div>
+  <p id="diagnosis" role="status"></p>
+  <p id="evidence-conflicts" role="status"></p>
+</section>
+
+<section class="tickets" aria-label="Competition tickets">
+  <div class="line"><h2>Competition tickets (nondominated routes)</h2><div class="row">
+    <button id="plan-routes">Plan routes</button>
+    <button id="save-ticket">Save ticket</button>
+    <label class="file">Open ticket<input id="open-ticket" type="file" accept=".json,application/json"></label>
+  </div></div>
+  <div id="route-list"></div>
+  <div class="line"><p id="ticket-name"></p><output id="ticket-status"></output></div>
+  <p id="ticket-plan" role="status"></p>
+  <div id="ticket-hooks"></div>
+</section>
+
+<section class="relay" aria-label="Two-layer relay board">
+  <div class="line"><h2>Two-layer relay board</h2><div class="row">
+    <button id="build-relay">Build from finished short ticket</button>
+    <button id="build-partial-relay">Partial read (adjacent middle ends)</button>
+    <button id="install-relay">Mark installed</button>
+    <button id="save-relay">Save relay</button>
+    <label class="file">Open relay<input id="open-relay" type="file" accept=".json,application/json"></label>
+  </div></div>
+  <div class="line"><label for="right-order">Right end order, top to bottom</label><input id="right-order" value="1,2,4,3,5,6,7"></div>
+  <div id="relay-report"></div>
+</section>
 </main><footer class="row"><button id="save">Save board</button><label class="file">Open board<input id="open" type="file" accept=".json,application/json"></label></footer>
 <script type="module" src="src/panel.mjs"></script></body></html>
