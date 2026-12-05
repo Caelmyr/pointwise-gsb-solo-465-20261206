@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vacuum Tray</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div><p class="station-code">TRANSFER BENCH / DM-01</p><h1>Vacuum Tray</h1></div><p class="header-note">Original pieces stay under vacuum until the trolley crosses the receiving tray.</p></header>
+<div class="bench">
+  <section class="panel carrier" aria-labelledby="carrier-title">
+    <div class="section-head"><h2 id="carrier-title">Original carrier</h2><span id="mounted"></span></div>
+    <div id="cups" class="cup-grid" aria-label="Original cup readings"></div>
+    <div class="partition" id="partition" aria-label="Real trolley placement">Carrier at bench</div>
+    <div class="receipt"><h3>Pickup tray</h3><div id="pickup" class="cup-grid" aria-label="Real pickup positions"></div></div>
+  </section>
+  <section class="panel controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Bench controls</h2>
+    <div class="inline"><label>Fit original<select id="stock"><option value="DM-01L">DM-01L · Training carrier</option><option value="DM-01R">DM-01R · Training carrier</option></select></label><button id="fit">Fit tray</button></div>
+    <div class="inline"><label>Pump nozzle<select id="port"><option>A</option><option selected>B</option><option>C</option><option>D</option></select></label><button id="draw">Draw +2</button><button id="vent">Vent −2</button></div>
+    <div class="inline"><label>Sleeve seat<select id="seat"><option>AB</option><option>CD</option></select></label><button id="sleeve">Lock sleeve</button></div>
+    <button id="pass" class="primary">Push trolley through</button>
+    <p id="status" role="status">Original fitted and ready for a stroke.</p>
+  </section>
+</div>
+<div class="lower">
+  <section class="panel ledger" aria-labelledby="ledger-title">
+    <div class="section-head"><h2 id="ledger-title">Shift ledger</h2><button id="csv">Download CSV</button></div>
+    <ol id="history"></ol>
+  </section>
+  <section class="panel archive" aria-labelledby="archive-title">
+    <h2 id="archive-title">Slips &amp; files</h2>
+    <div class="inline"><button id="sign">Archive this slip</button><label>Export view<select id="view"><option value="current">Current tray</option></select></label></div>
+    <div class="actions"><button id="paper">Download slip</button><button id="original-png">Original PNG</button><button id="pickup-png">Pickup PNG</button></div>
+    <div class="actions"><button id="save">Save shift</button><label class="file">Open shift<input id="open" type="file" accept=".json,application/json"></label><label class="file">Verify slip<input id="verify" type="file" accept=".json,application/json"></label></div>
+    <p id="audit" role="status">A verified slip replays the original tray and its physical pieces.</p>
+  </section>
+</div>
+</main><script type="module" src="src/app.mjs"></script></body></html>
