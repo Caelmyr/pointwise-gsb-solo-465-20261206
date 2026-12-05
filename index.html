@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seal Hangers</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>Seal Hangers</h1><div class="row"><label for="fixture">Rack</label><select id="fixture"><option value="linen">Linen</option><option value="lichen">Lichen</option></select><button id="mount">Mount rack</button></div></header>
+<main>
+<section class="board" aria-label="Hanging rack"><div class="line"><h2 id="mounted"></h2><output id="count-moves"></output></div><div class="line"><p>In hand <strong id="hand" class="tag"></strong></p><output id="seal"></output></div>
+<div id="hooks" aria-label="Seven hooks"></div><p id="outcome" role="status"></p><p id="message" role="status"></p>
+<div class="line photo"><div><h2>Count photo</h2><p>Tags at left, hooks at right</p><button id="export-summary">Count PNG</button></div><canvas id="summary" width="16" height="9" aria-label="Native compatibility counts"></canvas></div>
+</section>
+<section class="tests" aria-label="Compatibility probes"><div class="line"><h2>Test notches</h2><button id="export-probes">Probe CSV</button></div><div id="probe-grid"></div></section>
+<section class="history" aria-label="Move history"><div class="line"><h2>Move history</h2><button id="export-moves">Move CSV</button></div><div class="wrap"><table><thead><tr><th>Move</th><th>Hook</th><th>Hung</th><th>Displaced</th><th>Wax</th></tr></thead><tbody id="move-rows"></tbody></table></div></section>
+</main><footer class="row"><button id="save">Save board</button><label class="file">Open board<input id="open" type="file" accept=".json,application/json"></label></footer>
+<script type="module" src="src/panel.mjs"></script></body></html>

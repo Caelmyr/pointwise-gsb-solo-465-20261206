@@ -1,0 +1,13 @@
+Seal Hangers
+
+Run a local static server from this folder:
+  python3 -m http.server 8080 --bind 127.0.0.1
+Open http://127.0.0.1:8080.
+
+Mount a rack and choose a hook for the tag in your hand. When a tag fits on
+an occupied hook, the displaced tag becomes the next one in your hand.
+An empty hand ends the round. Test a notch to read whether a tag fits a hook.
+The count photo summarizes counts and the number of occupied hooks.
+Use the buttons to export the native photo and CSV records or save a board.
+
+Run local checks with node --test.
