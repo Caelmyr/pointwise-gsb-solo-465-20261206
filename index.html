@@ -19,6 +19,37 @@
   </section>
 </div>
 <div class="lower">
+  <section class="panel transfer-panel" aria-labelledby="transfer-title">
+    <div class="section-head"><h2 id="transfer-title">Pickup transfer consignment</h2><span id="consignment-state">not opened</span></div>
+    <div class="inline"><label>Woven pad grain
+      <select id="grade"><option value="flat">flat (1,0)</option><option value="U">U (4/5,3/5)</option><option value="V">V (3/5,4/5)</option></select></label>
+      <button id="preview-grade">Preview grade</button>
+      <button id="open-consignment">Open on real pickup</button>
+      <button id="lock-grade">Lock one grain</button></div>
+    <div class="inline"><label>Push to stroke p
+      <select id="push-to"><option value="0.75">3/4 · save shift</option><option value="1">1 · receiving stop</option></select></label>
+      <button id="push">Real push</button>
+      <button id="resume">Reopen saved 3/4 shift</button>
+      <button id="consignment-csv">Consignment CSV</button>
+      <button id="consignment-save">Save consignment</button></div>
+    <div id="grade-preview" class="partition">Preview moves no square and locks no grain.</div>
+    <div id="piece-board" class="cup-grid" aria-label="Transfer carrier ruler positions"></div>
+    <label class="file wide">Open consignment file<input id="consignment-open" type="file" accept=".json,application/json"></label>
+  </section>
+  <section class="panel receiver" aria-labelledby="receiver-title">
+    <div class="section-head"><h2 id="receiver-title">Receiving claws</h2><span>one shared rod · 0 to 1/2</span></div>
+    <div class="inline"><label>C-claw extra reach (current measure)<input id="extension-c" type="text" inputmode="decimal" value="0"></label>
+      <button id="inspect">Provenance &amp; claw check</button>
+      <button id="site-trials">Sites e = 0 and 3/10</button></div>
+    <div class="inline"><label>Shared rod position<input id="rod-position" type="text" inputmode="decimal" value=""></label>
+      <button id="close-claws" class="primary">Move rod &amp; close claws</button></div>
+    <div id="claw-report" class="partition">Awaiting current C-claw measurement and provenance check.</div>
+    <div class="actions"><button id="receipt-save">Save standalone receipt</button>
+      <label class="file">Reopen receipt<input id="receipt-open" type="file" accept=".json,application/json"></label></div>
+    <p id="receiver-audit" role="status">No common position, missing ruler, boxed pieces or bad provenance are recorded separately.</p>
+  </section>
+</div>
+<div class="lower">
   <section class="panel ledger" aria-labelledby="ledger-title">
     <div class="section-head"><h2 id="ledger-title">Shift ledger</h2><button id="csv">Download CSV</button></div>
     <ol id="history"></ol>

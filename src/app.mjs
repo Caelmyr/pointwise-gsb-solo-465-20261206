@@ -4,6 +4,7 @@ import {pump} from './pressure.mjs';
 import {sweep} from './transfer.mjs';
 import {slip, verifySlip} from './station.mjs';
 import {journal, openShift, saveShift} from './session.mjs';
+import {mountTransfer} from './transfer-ui.mjs';
 
 const $ = id => document.getElementById(id);
 let current = start('DM-01L');
@@ -117,4 +118,5 @@ $('pickup-png').addEventListener('click', () => png('pickup'));
 $('save').addEventListener('click', () => file('vacuum-tray-shift.json', saveShift(current, archive), 'application/json'));
 upload('open', text => { const result = openShift(text); current = result.current; archive = result.archive; $('view').value = 'current'; render(); note('audit', 'Original Vacuum Tray shift reopened.'); });
 upload('verify', text => { const result = verifySlip(JSON.parse(text)); note('audit', result.pass ? 'Verified original cup readings and both physical trays.' : 'Verified standing slip. Trolley still awaits a pass.'); });
+mountTransfer(() => current, (text, bad = false) => note('status', text, bad));
 render();
