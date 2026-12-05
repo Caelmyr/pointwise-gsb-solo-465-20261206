@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tile Press</title><link rel="stylesheet" href="desk.css"></head>
+<body>
+<header><div><h1>Tile Press</h1><p>Gray plate cutting and carriage intake</p></div><div class="controls"><button id="save">Save desk</button><label class="file">Open desk<input id="open" type="file" accept=".json,application/json"></label></div></header>
+<main>
+ <p id="notice" role="status" aria-live="polite"></p>
+ <section aria-labelledby="plate-title"><div class="section-title"><h2 id="plate-title">Original plate</h2><div class="controls"><label>Stock <select id="stock"></select></label><button id="mount">Mount</button><button class="primary" id="capture">Capture</button></div></div>
+  <div class="plates"><figure><figcaption>Original · 8 × 8</figcaption><canvas id="original" width="8" height="8" aria-label="Original plate"></canvas></figure><figure><figcaption>Current cut · 8 × 8</figcaption><div class="canvas-wrap"><canvas id="rebuild" width="8" height="8" aria-label="Reconstructed thumbnail"></canvas><div id="leaf-outline" aria-hidden="true"></div></div></figure><figure><figcaption>Legacy · 2 × 2</figcaption><canvas id="legacy" width="2" height="2" aria-label="Legacy average print"></canvas></figure></div>
+  <div class="controls"><output id="plate-id"></output><output id="sample-reading"></output><button id="legacy-png">Legacy PNG</button><button id="original-png">Original PNG</button><button id="raw-csv">Original pixels CSV</button></div>
+ </section>
+ <section aria-labelledby="cut-title"><div class="section-title"><h2 id="cut-title">Cut the plate</h2><output id="quality" aria-live="polite"></output></div>
+  <div class="controls cut-controls"><label>Leaf <select id="leaf"></select></label><button id="split">Split this leaf</button></div>
+  <div class="controls"><button class="primary" id="seal">Seal this cut</button><button id="tiles-csv">Sealed leaves CSV</button><button id="rebuild-png">Sealed PNG</button><output id="seal-id"></output></div>
+ </section>
+ <section aria-labelledby="intake-title"><div class="section-title"><h2 id="intake-title">Legacy carriage intake</h2><div class="controls"><label>Carriage <select id="reader"></select></label><button id="fit">Fit sealed plate</button></div></div>
+  <div class="stats"><div><span>Physical axis marks</span><output id="axes">— / —</output></div><div><span>Pixels read</span><output id="progress">0 / 64</output></div><div><span>Peak decoded-pixel slots</span><output id="peak">0 / 3</output></div><div><span>Intake</span><output id="verdict">Awaiting plate</output></div></div>
+  <div class="controls"><button id="probe">Probe next mark</button><button id="step">Read next pixel</button><button id="finish">Read to stop</button><button class="primary" id="issue">Issue intake receipt</button></div>
+  <p id="reading"></p>
+  <div id="receipts" aria-label="Issued intake receipts"></div>
+  <details><summary>Current pixel ledger</summary><div class="ledger-wrap"><table><thead><tr><th>Step</th><th>Pixel (x,y)</th><th>Leaf</th><th>Gray</th><th>Slots</th><th>Released leaf</th></tr></thead><tbody id="ledger"></tbody></table></div></details>
+ </section>
+</main><script type="module" src="src/app.mjs"></script></body></html>

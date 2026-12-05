@@ -1,0 +1,17 @@
+TILE PRESS
+
+Start with python3 -m http.server 8000 from this folder and open the desk at
+http://localhost:8000. Run the built-in checks with node --test.
+
+Mount either gray plate and capture it. The legacy image averages each 4×4
+quarter into a single gray value. To inspect an individual source value, click
+its original pixel. Both images and the captured pixel sheet can be downloaded.
+
+Split a selected leaf into four. The desk tracks actual absolute gray error in
+the two upper quadrants and preserves the current leaves when the desk is saved.
+Seal a compliant cut to download the reconstructed image and per-leaf data.
+
+The legacy reader expands the sender's bitmap first and walks the pixels in the
+order of its two actual marks. It logs each decoded pixel it receives. A covered
+mark holds intake until the direction is established. Save the desk at any point
+to reopen it with its same sealed leaves, marks and page position.
