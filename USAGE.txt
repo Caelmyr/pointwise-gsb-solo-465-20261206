@@ -1,7 +1,8 @@
 TILE PRESS
 
 Start with python3 -m http.server 8000 from this folder and open the desk at
-http://localhost:8000. Run the built-in checks with node --test.
+http://localhost:8000. The succession tape counter lives at
+http://localhost:8000/tape-desk.html. Run the built-in checks with node --test.
 
 Mount either gray plate and capture it. The legacy image averages each 4×4
 quarter into a single gray value. To inspect an individual source value, click
@@ -15,3 +16,44 @@ The legacy reader expands the sender's bitmap first and walks the pixels in the
 order of its two actual marks. It logs each decoded pixel it receives. A covered
 mark holds intake until the direction is established. Save the desk at any point
 to reopen it with its same sealed leaves, marks and page position.
+
+SUCCESSION TAPE COUNTER (tape-desk.html, src/tape.mjs, src/header.mjs,
+src/pager.mjs; tests in test/tape.test.mjs)
+
+The Maple succession run captures the plate, splits the upper-left leaf into
+four, saves and reopens the desk, then splits the upper-right leaf and seals.
+Only the genuine sealed full-size 64-gray ledger is encoded: grays are never
+changed, leaves are never re-split, and a substituted or edited image is
+rejected by assertIntactSeal. Every gray traces back to its real sealed leaf.
+
+One canonical prefix table is locked for the whole reel. Code lengths run 1..5
+bits, the fixed-width header registers each gray's length separately from the
+tape, and codewords are generated canonically (order by length then gray;
+shortest starts at all zero, increment within a length, increment then shift on
+a length change). Writing is continuous in X+ then Y+ order with no padding in
+words, half-rows or rows; only valid data bits count (cap 192, later 191). The
+right four cells of every row are uncached short runs measured from the fifth
+codeword to the row end on the actual stream.
+
+All Kraft-valid tables are enumerated and Pareto-filtered on two real costs:
+total reel bits and right-half-row peak. Dominated tables are never adopted.
+The hard lines 192/12, 192/10, 192/8 and 191/8 are each re-verified; under
+192/8 exactly one undominated table survives (192 bits, peak 8), and under
+191/8 no table survives, so the counter refuses rather than alters the seal.
+A half-written reel saves and resumes from the same seal, table and tape tail;
+the tape seal is stamped only after all 64 cells are written.
+
+Two independent page heads (PH-56 = 56-bit seamless pages, PH-55 = 55-bit)
+read the same physical reel. A whole codeword must stay inside one page; on a
+straddle the head stops before that word and records the original cell and its
+real bit address on a reject ticket. The first page starts at bit zero, no
+half-codeword is carried between pages, and the last page may be short. Full
+reads verify cell by cell against the sealed grays without consulting the
+expanded image, and a damaged stream is rejected. Tickets always carry the same
+seal id and tape id; an unconfirmed page head stays pending.
+
+Command-line equivalents:
+  node tools/build-tape.mjs     # full workflow, writes artifacts/
+  node tools/smoke-ui.mjs       # headless end-to-end drive of the web desk
+  python3 -I tools/verify-tape.py  # independent decode from bits + header only
+

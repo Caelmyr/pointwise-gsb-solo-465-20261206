@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "gsb-490-maple",
+  "key": "maple",
+  "events": [
+    [
+      "capture"
+    ],
+    [
+      "split",
+      "0"
+    ]
+  ]
+}

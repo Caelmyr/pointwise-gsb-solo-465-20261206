@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile Press 接班码带柜台</title>
+<link rel="stylesheet" href="desk.css">
+<style>
+#seal-grid td { width: 2.4rem; height: 2.4rem; text-align: center; font-family: monospace; border: 1px solid #444; }
+#bit-stream { font-family: monospace; word-break: break-all; background: #111; color: #9f9; padding: .6rem; border-radius: 6px; }
+.panel { border: 1px solid #555; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+ul.tight { margin: .3rem 0; padding-left: 1.2rem; }
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Tile Press 接班码带柜台</h1><p>Maple 旧封件 · 无损逐叶账 · 单一规范前缀码表</p></div>
+ <div class="controls"><button id="btn-save">存档（手机可重开续写）</button><button id="btn-tickets">导出票据</button></div>
+</header>
+<main>
+ <p id="notice" role="status" aria-live="polite"></p>
+ <section class="panel" aria-labelledby="work-title">
+  <h2 id="work-title">原台实做流程</h2>
+  <p>当前阶段：<output id="stage"></output></p>
+  <div class="controls">
+   <button id="btn-left">1. 左上叶实分四叶（先存档重开）</button>
+   <button id="btn-seal">2. 右上叶实分四叶并盖原章</button>
+  </div>
+ </section>
+ <section class="panel" aria-labelledby="seal-title">
+  <h2 id="seal-title">封件逐叶账（只读，灰值不可改、叶不可重分）</h2>
+  <p>封号 <output id="seal-id">—</output> · 原卡 <output id="seal-source">—</output></p>
+  <div class="grid2">
+   <table id="seal-grid"></table>
+   <div><h3>每个灰值查回原叶</h3><ul id="gray-leaf"></ul></div>
+  </div>
+ </section>
+ <section class="panel" aria-labelledby="table-title">
+  <h2 id="table-title">码表枚举与硬线另验</h2>
+  <p id="tape-cost"></p>
+  <div class="grid2">
+   <div><h3>四条硬线复核</h3><ul id="regimes"></ul></div>
+   <div><h3>采用码字（先码长再灰值的规范前缀）</h3><ul id="codewords"></ul></div>
+  </div>
+  <h3>另一种折中的实代价（被支配者不得采用）</h3>
+  <ul id="alternatives"></ul>
+ </section>
+ <section class="panel" aria-labelledby="write-title">
+  <h2 id="write-title">连续写带（横向 X+、逐行 Y+，无填位）</h2>
+  <p id="writer-status"></p>
+  <div class="controls">
+   <button id="btn-write-one">实写一个码字</button>
+   <button id="btn-write-row">续写到行末</button>
+   <button id="btn-stamp" class="primary">盖带章（仅整卷写完）</button>
+  </div>
+  <h3>右四格不缓存短行程（从当行第五码字实测）</h3>
+  <ul id="runs" class="tight"></ul>
+  <h3>固定码表头（另存）</h3>
+  <p id="header-line"></p>
+  <h3>实际带尾（最近八格）</h3>
+  <ul id="spans" class="tight"></ul>
+  <h3>整卷有效位流</h3>
+  <p id="bit-stream"></p>
+ </section>
+ <section class="panel" aria-labelledby="read-title">
+  <h2 id="read-title">两只独立页头实读同一卷</h2>
+  <div class="controls"><button id="btn-read" class="primary">实读 56 位与 55 位页头</button></div>
+  <div class="grid2">
+   <div><h3>PH-56（56 位无缝读页）</h3><output id="head-56">未实读</output></div>
+   <div><h3>PH-55（55 位无缝读页）</h3><output id="head-55">未实读</output></div>
+  </div>
+ </section>
+</main>
+<script type="module" src="src/tape-app.mjs"></script>
+</body>
+</html>

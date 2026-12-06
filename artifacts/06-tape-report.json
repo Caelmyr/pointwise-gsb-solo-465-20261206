@@ -1,0 +1,1126 @@
+{
+  "seal": {
+    "id": "gsb-490-maple-00.01.02.03.10.11.12.13.2.3",
+    "source": "MP-408",
+    "leaves": [
+      {
+        "key": "00",
+        "x": 0,
+        "y": 0,
+        "size": 2,
+        "value": 30
+      },
+      {
+        "key": "01",
+        "x": 2,
+        "y": 0,
+        "size": 2,
+        "value": 110
+      },
+      {
+        "key": "02",
+        "x": 0,
+        "y": 2,
+        "size": 2,
+        "value": 90
+      },
+      {
+        "key": "03",
+        "x": 2,
+        "y": 2,
+        "size": 2,
+        "value": 170
+      },
+      {
+        "key": "10",
+        "x": 4,
+        "y": 0,
+        "size": 2,
+        "value": 40
+      },
+      {
+        "key": "11",
+        "x": 6,
+        "y": 0,
+        "size": 2,
+        "value": 160
+      },
+      {
+        "key": "12",
+        "x": 4,
+        "y": 2,
+        "size": 2,
+        "value": 40
+      },
+      {
+        "key": "13",
+        "x": 6,
+        "y": 2,
+        "size": 2,
+        "value": 160
+      },
+      {
+        "key": "2",
+        "x": 0,
+        "y": 4,
+        "size": 4,
+        "value": 84
+      },
+      {
+        "key": "3",
+        "x": 4,
+        "y": 4,
+        "size": 4,
+        "value": 108
+      }
+    ],
+    "leftError": 120,
+    "rightError": 0,
+    "rows": [
+      [
+        30,
+        30,
+        110,
+        110,
+        40,
+        40,
+        160,
+        160
+      ],
+      [
+        30,
+        30,
+        110,
+        110,
+        40,
+        40,
+        160,
+        160
+      ],
+      [
+        90,
+        90,
+        170,
+        170,
+        40,
+        40,
+        160,
+        160
+      ],
+      [
+        90,
+        90,
+        170,
+        170,
+        40,
+        40,
+        160,
+        160
+      ],
+      [
+        84,
+        84,
+        84,
+        84,
+        108,
+        108,
+        108,
+        108
+      ],
+      [
+        84,
+        84,
+        84,
+        84,
+        108,
+        108,
+        108,
+        108
+      ],
+      [
+        84,
+        84,
+        84,
+        84,
+        108,
+        108,
+        108,
+        108
+      ],
+      [
+        84,
+        84,
+        84,
+        84,
+        108,
+        108,
+        108,
+        108
+      ]
+    ],
+    "grayToLeaves": [
+      {
+        "gray": 30,
+        "leaves": [
+          "00"
+        ]
+      },
+      {
+        "gray": 110,
+        "leaves": [
+          "01"
+        ]
+      },
+      {
+        "gray": 40,
+        "leaves": [
+          "10",
+          "12"
+        ]
+      },
+      {
+        "gray": 160,
+        "leaves": [
+          "11",
+          "13"
+        ]
+      },
+      {
+        "gray": 90,
+        "leaves": [
+          "02"
+        ]
+      },
+      {
+        "gray": 170,
+        "leaves": [
+          "03"
+        ]
+      },
+      {
+        "gray": 84,
+        "leaves": [
+          "2"
+        ]
+      },
+      {
+        "gray": 108,
+        "leaves": [
+          "3"
+        ]
+      }
+    ]
+  },
+  "tableSearch": {
+    "legalTables": 5965,
+    "paretoFront": [
+      {
+        "lengths": [
+          {
+            "gray": 30,
+            "length": 4
+          },
+          {
+            "gray": 40,
+            "length": 2
+          },
+          {
+            "gray": 84,
+            "length": 3
+          },
+          {
+            "gray": 90,
+            "length": 4
+          },
+          {
+            "gray": 108,
+            "length": 2
+          },
+          {
+            "gray": 110,
+            "length": 4
+          },
+          {
+            "gray": 160,
+            "length": 3
+          },
+          {
+            "gray": 170,
+            "length": 4
+          }
+        ],
+        "totalBits": 184,
+        "rightPeak": 10
+      },
+      {
+        "lengths": [
+          {
+            "gray": 30,
+            "length": 4
+          },
+          {
+            "gray": 40,
+            "length": 3
+          },
+          {
+            "gray": 84,
+            "length": 2
+          },
+          {
+            "gray": 90,
+            "length": 4
+          },
+          {
+            "gray": 108,
+            "length": 2
+          },
+          {
+            "gray": 110,
+            "length": 4
+          },
+          {
+            "gray": 160,
+            "length": 3
+          },
+          {
+            "gray": 170,
+            "length": 4
+          }
+        ],
+        "totalBits": 176,
+        "rightPeak": 12
+      },
+      {
+        "lengths": [
+          {
+            "gray": 30,
+            "length": 4
+          },
+          {
+            "gray": 40,
+            "length": 3
+          },
+          {
+            "gray": 84,
+            "length": 3
+          },
+          {
+            "gray": 90,
+            "length": 4
+          },
+          {
+            "gray": 108,
+            "length": 2
+          },
+          {
+            "gray": 110,
+            "length": 4
+          },
+          {
+            "gray": 160,
+            "length": 2
+          },
+          {
+            "gray": 170,
+            "length": 4
+          }
+        ],
+        "totalBits": 184,
+        "rightPeak": 10
+      },
+      {
+        "lengths": [
+          {
+            "gray": 30,
+            "length": 5
+          },
+          {
+            "gray": 40,
+            "length": 2
+          },
+          {
+            "gray": 84,
+            "length": 2
+          },
+          {
+            "gray": 90,
+            "length": 5
+          },
+          {
+            "gray": 108,
+            "length": 2
+          },
+          {
+            "gray": 110,
+            "length": 5
+          },
+          {
+            "gray": 160,
+            "length": 3
+          },
+          {
+            "gray": 170,
+            "length": 5
+          }
+        ],
+        "totalBits": 184,
+        "rightPeak": 10
+      },
+      {
+        "lengths": [
+          {
+            "gray": 30,
+            "length": 5
+          },
+          {
+            "gray": 40,
+            "length": 2
+          },
+          {
+            "gray": 84,
+            "length": 3
+          },
+          {
+            "gray": 90,
+            "length": 5
+          },
+          {
+            "gray": 108,
+            "length": 2
+          },
+          {
+            "gray": 110,
+            "length": 5
+          },
+          {
+            "gray": 160,
+            "length": 2
+          },
+          {
+            "gray": 170,
+            "length": 5
+          }
+        ],
+        "totalBits": 192,
+        "rightPeak": 8
+      },
+      {
+        "lengths": [
+          {
+            "gray": 30,
+            "length": 5
+          },
+          {
+            "gray": 40,
+            "length": 3
+          },
+          {
+            "gray": 84,
+            "length": 2
+          },
+          {
+            "gray": 90,
+            "length": 5
+          },
+          {
+            "gray": 108,
+            "length": 2
+          },
+          {
+            "gray": 110,
+            "length": 5
+          },
+          {
+            "gray": 160,
+            "length": 2
+          },
+          {
+            "gray": 170,
+            "length": 5
+          }
+        ],
+        "totalBits": 184,
+        "rightPeak": 10
+      }
+    ],
+    "regimes": [
+      {
+        "name": "A_192_12",
+        "capTotal": 192,
+        "capPeak": 12,
+        "survivors": 173,
+        "minTotal": 176,
+        "minPeak": 8,
+        "adopted": {
+          "lengths": [
+            {
+              "gray": 30,
+              "length": 4,
+              "code": "1100"
+            },
+            {
+              "gray": 40,
+              "length": 3,
+              "code": "100"
+            },
+            {
+              "gray": 84,
+              "length": 2,
+              "code": "00"
+            },
+            {
+              "gray": 90,
+              "length": 4,
+              "code": "1101"
+            },
+            {
+              "gray": 108,
+              "length": 2,
+              "code": "01"
+            },
+            {
+              "gray": 110,
+              "length": 4,
+              "code": "1110"
+            },
+            {
+              "gray": 160,
+              "length": 3,
+              "code": "101"
+            },
+            {
+              "gray": 170,
+              "length": 4,
+              "code": "1111"
+            }
+          ],
+          "totalBits": 176,
+          "rightPeak": 12,
+          "runs": [
+            12,
+            12,
+            12,
+            12,
+            8,
+            8,
+            8,
+            8
+          ],
+          "signature": "[[30,4],[40,3],[84,2],[90,4],[108,2],[110,4],[160,3],[170,4]]"
+        },
+        "error": null
+      },
+      {
+        "name": "B_192_10",
+        "capTotal": 192,
+        "capPeak": 10,
+        "survivors": 29,
+        "minTotal": 184,
+        "minPeak": 8,
+        "adopted": null,
+        "error": {
+          "code": "AMBIGUOUS",
+          "message": "Hard lines do not resolve a unique undominated table."
+        }
+      },
+      {
+        "name": "C_192_8",
+        "capTotal": 192,
+        "capPeak": 8,
+        "survivors": 1,
+        "minTotal": 192,
+        "minPeak": 8,
+        "adopted": {
+          "lengths": [
+            {
+              "gray": 30,
+              "length": 5,
+              "code": "11100"
+            },
+            {
+              "gray": 40,
+              "length": 2,
+              "code": "00"
+            },
+            {
+              "gray": 84,
+              "length": 3,
+              "code": "110"
+            },
+            {
+              "gray": 90,
+              "length": 5,
+              "code": "11101"
+            },
+            {
+              "gray": 108,
+              "length": 2,
+              "code": "01"
+            },
+            {
+              "gray": 110,
+              "length": 5,
+              "code": "11110"
+            },
+            {
+              "gray": 160,
+              "length": 2,
+              "code": "10"
+            },
+            {
+              "gray": 170,
+              "length": 5,
+              "code": "11111"
+            }
+          ],
+          "totalBits": 192,
+          "rightPeak": 8,
+          "runs": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "signature": "[[30,5],[40,2],[84,3],[90,5],[108,2],[110,5],[160,2],[170,5]]"
+        },
+        "error": null
+      },
+      {
+        "name": "D_191_8",
+        "capTotal": 191,
+        "capPeak": 8,
+        "survivors": 0,
+        "minTotal": null,
+        "minPeak": null,
+        "adopted": null,
+        "error": {
+          "code": "NO_TABLE",
+          "message": "No compliant prefix table under total<=191, peak<=8."
+        }
+      }
+    ]
+  },
+  "adopted": {
+    "codewords": [
+      {
+        "gray": 30,
+        "length": 5,
+        "code": "11100",
+        "leaves": [
+          "00"
+        ]
+      },
+      {
+        "gray": 40,
+        "length": 2,
+        "code": "00",
+        "leaves": [
+          "10",
+          "12"
+        ]
+      },
+      {
+        "gray": 84,
+        "length": 3,
+        "code": "110",
+        "leaves": [
+          "2"
+        ]
+      },
+      {
+        "gray": 90,
+        "length": 5,
+        "code": "11101",
+        "leaves": [
+          "02"
+        ]
+      },
+      {
+        "gray": 108,
+        "length": 2,
+        "code": "01",
+        "leaves": [
+          "3"
+        ]
+      },
+      {
+        "gray": 110,
+        "length": 5,
+        "code": "11110",
+        "leaves": [
+          "01"
+        ]
+      },
+      {
+        "gray": 160,
+        "length": 2,
+        "code": "10",
+        "leaves": [
+          "11",
+          "13"
+        ]
+      },
+      {
+        "gray": 170,
+        "length": 5,
+        "code": "11111",
+        "leaves": [
+          "03"
+        ]
+      }
+    ],
+    "totalBits": 192,
+    "rightPeak": 8
+  },
+  "alternatives": [
+    {
+      "lengths": [
+        {
+          "gray": 30,
+          "length": 4
+        },
+        {
+          "gray": 40,
+          "length": 2
+        },
+        {
+          "gray": 84,
+          "length": 3
+        },
+        {
+          "gray": 90,
+          "length": 4
+        },
+        {
+          "gray": 108,
+          "length": 2
+        },
+        {
+          "gray": 110,
+          "length": 4
+        },
+        {
+          "gray": 160,
+          "length": 3
+        },
+        {
+          "gray": 170,
+          "length": 4
+        }
+      ],
+      "totalBits": 184,
+      "rightPeak": 10,
+      "runs": [
+        10,
+        10,
+        10,
+        10,
+        8,
+        8,
+        8,
+        8
+      ],
+      "status": "refused: right peak 10 exceeds the 8-bit half-line"
+    },
+    {
+      "lengths": [
+        {
+          "gray": 30,
+          "length": 4
+        },
+        {
+          "gray": 40,
+          "length": 3
+        },
+        {
+          "gray": 84,
+          "length": 2
+        },
+        {
+          "gray": 90,
+          "length": 4
+        },
+        {
+          "gray": 108,
+          "length": 2
+        },
+        {
+          "gray": 110,
+          "length": 4
+        },
+        {
+          "gray": 160,
+          "length": 3
+        },
+        {
+          "gray": 170,
+          "length": 4
+        }
+      ],
+      "totalBits": 176,
+      "rightPeak": 12,
+      "runs": [
+        12,
+        12,
+        12,
+        12,
+        8,
+        8,
+        8,
+        8
+      ],
+      "status": "refused: right peak 12 exceeds the 8-bit half-line"
+    },
+    {
+      "lengths": [
+        {
+          "gray": 30,
+          "length": 4
+        },
+        {
+          "gray": 40,
+          "length": 3
+        },
+        {
+          "gray": 84,
+          "length": 3
+        },
+        {
+          "gray": 90,
+          "length": 4
+        },
+        {
+          "gray": 108,
+          "length": 2
+        },
+        {
+          "gray": 110,
+          "length": 4
+        },
+        {
+          "gray": 160,
+          "length": 2
+        },
+        {
+          "gray": 170,
+          "length": 4
+        }
+      ],
+      "totalBits": 184,
+      "rightPeak": 10,
+      "runs": [
+        10,
+        10,
+        10,
+        10,
+        8,
+        8,
+        8,
+        8
+      ],
+      "status": "refused: right peak 10 exceeds the 8-bit half-line"
+    },
+    {
+      "lengths": [
+        {
+          "gray": 30,
+          "length": 5
+        },
+        {
+          "gray": 40,
+          "length": 2
+        },
+        {
+          "gray": 84,
+          "length": 2
+        },
+        {
+          "gray": 90,
+          "length": 5
+        },
+        {
+          "gray": 108,
+          "length": 2
+        },
+        {
+          "gray": 110,
+          "length": 5
+        },
+        {
+          "gray": 160,
+          "length": 3
+        },
+        {
+          "gray": 170,
+          "length": 5
+        }
+      ],
+      "totalBits": 184,
+      "rightPeak": 10,
+      "runs": [
+        10,
+        10,
+        10,
+        10,
+        8,
+        8,
+        8,
+        8
+      ],
+      "status": "refused: right peak 10 exceeds the 8-bit half-line"
+    },
+    {
+      "lengths": [
+        {
+          "gray": 30,
+          "length": 5
+        },
+        {
+          "gray": 40,
+          "length": 2
+        },
+        {
+          "gray": 84,
+          "length": 3
+        },
+        {
+          "gray": 90,
+          "length": 5
+        },
+        {
+          "gray": 108,
+          "length": 2
+        },
+        {
+          "gray": 110,
+          "length": 5
+        },
+        {
+          "gray": 160,
+          "length": 2
+        },
+        {
+          "gray": 170,
+          "length": 5
+        }
+      ],
+      "totalBits": 192,
+      "rightPeak": 8,
+      "runs": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "status": "adopted under the 8-bit half-line / 192-bit reel line"
+    },
+    {
+      "lengths": [
+        {
+          "gray": 30,
+          "length": 5
+        },
+        {
+          "gray": 40,
+          "length": 3
+        },
+        {
+          "gray": 84,
+          "length": 2
+        },
+        {
+          "gray": 90,
+          "length": 5
+        },
+        {
+          "gray": 108,
+          "length": 2
+        },
+        {
+          "gray": 110,
+          "length": 5
+        },
+        {
+          "gray": 160,
+          "length": 2
+        },
+        {
+          "gray": 170,
+          "length": 5
+        }
+      ],
+      "totalBits": 184,
+      "rightPeak": 10,
+      "runs": [
+        10,
+        10,
+        10,
+        10,
+        8,
+        8,
+        8,
+        8
+      ],
+      "status": "refused: right peak 10 exceeds the 8-bit half-line"
+    }
+  ],
+  "header": {
+    "storedSeparate": true,
+    "headerBits": 104,
+    "bits": "00000000000010000001111010100101000010010101000110101101010101101100010011011101011010000001010101010101",
+    "decodedMatches": true
+  },
+  "tape": {
+    "tapeId": "gsb-490-maple-00.01.02.03.10.11.12.13.2.3::tape@192b",
+    "dataBits": 192,
+    "bitStream": "111001110011110111100000101011100111001111011110000010101110111101111111111100001010111011110111111111110000101011011011011001010101110110110110010101011101101101100101010111011011011001010101",
+    "rightShortRuns": [
+      {
+        "row": 0,
+        "startBit": 20,
+        "endBit": 28,
+        "bits": 8
+      },
+      {
+        "row": 1,
+        "startBit": 48,
+        "endBit": 56,
+        "bits": 8
+      },
+      {
+        "row": 2,
+        "startBit": 76,
+        "endBit": 84,
+        "bits": 8
+      },
+      {
+        "row": 3,
+        "startBit": 104,
+        "endBit": 112,
+        "bits": 8
+      },
+      {
+        "row": 4,
+        "startBit": 124,
+        "endBit": 132,
+        "bits": 8
+      },
+      {
+        "row": 5,
+        "startBit": 144,
+        "endBit": 152,
+        "bits": 8
+      },
+      {
+        "row": 6,
+        "startBit": 164,
+        "endBit": 172,
+        "bits": 8
+      },
+      {
+        "row": 7,
+        "startBit": 184,
+        "endBit": 192,
+        "bits": 8
+      }
+    ],
+    "losslessRebuildFromBitsOnly": true
+  },
+  "pages": {
+    "h56": {
+      "version": 1,
+      "head": "PH-56",
+      "pageBits": 56,
+      "sealId": "gsb-490-maple-00.01.02.03.10.11.12.13.2.3",
+      "tapeId": "gsb-490-maple-00.01.02.03.10.11.12.13.2.3::tape@192b",
+      "verdict": "accept",
+      "cellsRead": 64,
+      "pages": [
+        {
+          "index": 0,
+          "startBit": 0,
+          "endBit": 56
+        },
+        {
+          "index": 1,
+          "startBit": 56,
+          "endBit": 112
+        },
+        {
+          "index": 2,
+          "startBit": 112,
+          "endBit": 168
+        },
+        {
+          "index": 3,
+          "startBit": 168,
+          "endBit": 192
+        }
+      ]
+    },
+    "h55": {
+      "version": 1,
+      "head": "PH-55",
+      "pageBits": 55,
+      "sealId": "gsb-490-maple-00.01.02.03.10.11.12.13.2.3",
+      "tapeId": "gsb-490-maple-00.01.02.03.10.11.12.13.2.3::tape@192b",
+      "verdict": "reject",
+      "cellsRead": 15,
+      "pages": [
+        {
+          "index": 0,
+          "startBit": 0,
+          "endBit": 54,
+          "short": false
+        }
+      ],
+      "stop": {
+        "reason": "straddle",
+        "cell": {
+          "index": 15,
+          "x": 7,
+          "y": 1,
+          "leaf": "11",
+          "gray": 160
+        },
+        "bitAddress": 54,
+        "pageIndex": 0,
+        "pageStart": 0,
+        "pageEnd": 55,
+        "spareBits": 1
+      }
+    },
+    "cellVerification": {
+      "h56": {
+        "ok": true,
+        "failures": []
+      },
+      "h55": {
+        "ok": false,
+        "failures": [],
+        "skipped": "rejected intake"
+      }
+    }
+  },
+  "damagedTape": {
+    "verdict": "reject",
+    "reason": "mismatch",
+    "cellsRead": 0
+  },
+  "pending": {
+    "version": 1,
+    "head": "PH-55",
+    "sealId": "gsb-490-maple-00.01.02.03.10.11.12.13.2.3",
+    "tapeId": "gsb-490-maple-00.01.02.03.10.11.12.13.2.3::tape@192b",
+    "verdict": "pending",
+    "note": "Page head not clearly read; ticket held for completion."
+  }
+}
