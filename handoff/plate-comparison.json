@@ -1,0 +1,173 @@
+{
+  "plates": [
+    {
+      "key": "maple",
+      "name": "Maple",
+      "serial": "MP-408",
+      "legacy": [
+        100,
+        100,
+        84,
+        108
+      ]
+    },
+    {
+      "key": "turned",
+      "name": "Turned Maple",
+      "serial": "TM-491",
+      "legacy": [
+        100,
+        100,
+        84,
+        108
+      ]
+    }
+  ],
+  "legacyPrint": [
+    100,
+    100,
+    84,
+    108
+  ],
+  "legacyEqual": true,
+  "differingCells": [
+    {
+      "x": 0,
+      "y": 0,
+      "maple": 0,
+      "turned": 90,
+      "delta": 90,
+      "quadrant": "TL"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "maple": 0,
+      "turned": 90,
+      "delta": 90,
+      "quadrant": "TL"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "maple": 110,
+      "turned": 60,
+      "delta": 50,
+      "quadrant": "TL"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "maple": 110,
+      "turned": 0,
+      "delta": 110,
+      "quadrant": "TL"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "maple": 60,
+      "turned": 90,
+      "delta": 30,
+      "quadrant": "TL"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "maple": 60,
+      "turned": 90,
+      "delta": 30,
+      "quadrant": "TL"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "maple": 110,
+      "turned": 60,
+      "delta": 50,
+      "quadrant": "TL"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "maple": 110,
+      "turned": 0,
+      "delta": 110,
+      "quadrant": "TL"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "maple": 90,
+      "turned": 170,
+      "delta": 80,
+      "quadrant": "TL"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "maple": 90,
+      "turned": 170,
+      "delta": 80,
+      "quadrant": "TL"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "maple": 170,
+      "turned": 110,
+      "delta": 60,
+      "quadrant": "TL"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "maple": 170,
+      "turned": 110,
+      "delta": 60,
+      "quadrant": "TL"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "maple": 90,
+      "turned": 170,
+      "delta": 80,
+      "quadrant": "TL"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "maple": 90,
+      "turned": 170,
+      "delta": 80,
+      "quadrant": "TL"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "maple": 170,
+      "turned": 110,
+      "delta": 60,
+      "quadrant": "TL"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "maple": 170,
+      "turned": 110,
+      "delta": 60,
+      "quadrant": "TL"
+    }
+  ],
+  "differingCount": 16,
+  "totalDifference": 1120,
+  "onlyTopLeftBlock": true,
+  "turnedBlockTransform": "90 degree clockwise turn of the top-left 4x4 block",
+  "witness": {
+    "x": 3,
+    "y": 0,
+    "maple": 110,
+    "turned": 0
+  }
+}

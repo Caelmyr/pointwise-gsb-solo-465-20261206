@@ -11,3 +11,26 @@ export function received(cert){
  if(cert.blocked){const b=cert.blocked;rows.push([cert.parent,cert.serial,cert.axes.join('|'),cert.verdict,rows.length+1,b.x,b.y,b.leaf,'',cert.peak,'',1,b.busy.join('|')]);}
  return csv([['parent','head','axes','status','step','x','y','leaf','value','slots','released','blocked','busy_before'],...rows]);
 }
+
+// New three-slot carriage account: one row per actually read cell with the
+// slot occupancy, mount/release events and the live-leaf sets; the final row
+// (when blocked) is the sign-off / return entry for the cell that could not
+// be started.
+export function rigReceived(cert){
+ const header=['parent','head','axes','verdict','step','position','x','y','leaf','mean','slots','loaded_leaf','released_leaf','live_before','live_after'];
+ const rows=cert.records.map(r=>[
+   cert.parent,cert.serial,cert.axes.join('|'),cert.verdict,r.step,r.position,r.x,r.y,r.leaf,r.value,
+   r.slots,r.loaded??'',r.released??'',(r.liveBefore||[]).join('|'),(r.liveAfter||[]).join('|'),
+ ]);
+ if(cert.blocked){
+   const b=cert.blocked;
+   rows.push([cert.parent,cert.serial,cert.axes.join('|'),cert.verdict,rows.length+1,b.position,b.x,b.y,b.leaf,'',b.slots??cert.slots??3,'','',b.busy.join('|'),'BLOCKED_BEFORE_CELL']);
+ }
+ return csv([header,...rows]);
+}
+
+export function rigBlockNote(cert){
+ if(!cert.blocked)return '';
+ const b=cert.blocked;
+ return `${cert.serial} ${cert.verdict.toUpperCase()}: stopped before (${b.x},${b.y}) at walk position ${b.position}; load leaf ${b.leaf}; previously live real leaves: ${b.busy.join(', ')||'none'} (${b.busy.length}/${cert.slots||3} slots).`;
+}

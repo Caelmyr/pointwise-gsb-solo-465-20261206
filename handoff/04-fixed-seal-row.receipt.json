@@ -1,0 +1,136 @@
+{
+  "parent": "handoff-maple-four-00.01.02.03.10.11.12.13.2.3",
+  "serial": "RR-3",
+  "axes": [
+    "X+",
+    "Y+"
+  ],
+  "verdict": "reject",
+  "peak": 3,
+  "slots": 3,
+  "records": [
+    {
+      "step": 1,
+      "position": 0,
+      "x": 0,
+      "y": 0,
+      "leaf": "00",
+      "value": 30,
+      "slots": 1,
+      "loaded": "00",
+      "released": null,
+      "liveBefore": [],
+      "liveAfter": [
+        "00"
+      ]
+    },
+    {
+      "step": 2,
+      "position": 1,
+      "x": 1,
+      "y": 0,
+      "leaf": "00",
+      "value": 30,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "00"
+      ],
+      "liveAfter": [
+        "00"
+      ]
+    },
+    {
+      "step": 3,
+      "position": 2,
+      "x": 2,
+      "y": 0,
+      "leaf": "01",
+      "value": 110,
+      "slots": 2,
+      "loaded": "01",
+      "released": null,
+      "liveBefore": [
+        "00"
+      ],
+      "liveAfter": [
+        "00",
+        "01"
+      ]
+    },
+    {
+      "step": 4,
+      "position": 3,
+      "x": 3,
+      "y": 0,
+      "leaf": "01",
+      "value": 110,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "00",
+        "01"
+      ],
+      "liveAfter": [
+        "00",
+        "01"
+      ]
+    },
+    {
+      "step": 5,
+      "position": 4,
+      "x": 4,
+      "y": 0,
+      "leaf": "10",
+      "value": 40,
+      "slots": 3,
+      "loaded": "10",
+      "released": null,
+      "liveBefore": [
+        "00",
+        "01"
+      ],
+      "liveAfter": [
+        "00",
+        "01",
+        "10"
+      ]
+    },
+    {
+      "step": 6,
+      "position": 5,
+      "x": 5,
+      "y": 0,
+      "leaf": "10",
+      "value": 40,
+      "slots": 3,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "00",
+        "01",
+        "10"
+      ],
+      "liveAfter": [
+        "00",
+        "01",
+        "10"
+      ]
+    }
+  ],
+  "blocked": {
+    "position": 6,
+    "x": 6,
+    "y": 0,
+    "leaf": "11",
+    "busy": [
+      "00",
+      "01",
+      "10"
+    ],
+    "slots": 3,
+    "serial": "RR-3"
+  }
+}

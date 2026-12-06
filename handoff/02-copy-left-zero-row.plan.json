@@ -1,0 +1,69 @@
+{
+  "status": "ready",
+  "kind": "plan",
+  "order": {
+    "left": 0,
+    "right": 960,
+    "leaves": 10,
+    "reader": "row"
+  },
+  "readerKey": "row",
+  "reader": {
+    "key": "row",
+    "serial": "RR-3",
+    "label": "Row reader",
+    "marks": [
+      "X+",
+      "Y+"
+    ]
+  },
+  "current": {
+    "left": 640,
+    "right": 960,
+    "leaves": 4
+  },
+  "steps": [
+    {
+      "index": 1,
+      "key": "0",
+      "leaf": {
+        "key": "0",
+        "x": 0,
+        "y": 0,
+        "size": 4
+      },
+      "after": {
+        "left": 120,
+        "right": 960,
+        "leaves": 7
+      }
+    },
+    {
+      "index": 2,
+      "key": "00",
+      "leaf": {
+        "key": "00",
+        "x": 0,
+        "y": 0,
+        "size": 2
+      },
+      "after": {
+        "left": 0,
+        "right": 960,
+        "leaves": 10
+      }
+    }
+  ],
+  "final": {
+    "left": 0,
+    "right": 960,
+    "leaves": 10
+  },
+  "walk": {
+    "complete": true,
+    "read": 64,
+    "peak": 3,
+    "blocked": null
+  },
+  "reasons": []
+}

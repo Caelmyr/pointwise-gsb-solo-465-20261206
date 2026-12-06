@@ -1,0 +1,27 @@
+{
+  "input": "/workspace/handoff/08-phone-column-mid.desk.json",
+  "mid": {
+    "position": 20,
+    "active": [
+      "2",
+      "01",
+      "03"
+    ],
+    "reads": [
+      "Y+",
+      "X+"
+    ],
+    "parent": "handoff-maple-four-00.01.02.03.10.11.12.13.2.3"
+  },
+  "resumedFromPosition": 20,
+  "finalVerdict": "accept",
+  "finalRecords": 64,
+  "peakSlots": 3,
+  "continuousPositions": true,
+  "sameSealParent": true,
+  "axes": [
+    "Y+",
+    "X+"
+  ],
+  "completedAt": "2026-12-06T03:53:33.050Z"
+}

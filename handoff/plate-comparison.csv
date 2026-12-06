@@ -1,0 +1,17 @@
+source_a,serial_a,source_b,serial_b,x,y,maple_mp408,turned_tm491,abs_delta,quadrant
+maple,MP-408,turned,TM-491,0,0,0,90,90,TL
+maple,MP-408,turned,TM-491,1,0,0,90,90,TL
+maple,MP-408,turned,TM-491,2,0,110,60,50,TL
+maple,MP-408,turned,TM-491,3,0,110,0,110,TL
+maple,MP-408,turned,TM-491,0,1,60,90,30,TL
+maple,MP-408,turned,TM-491,1,1,60,90,30,TL
+maple,MP-408,turned,TM-491,2,1,110,60,50,TL
+maple,MP-408,turned,TM-491,3,1,110,0,110,TL
+maple,MP-408,turned,TM-491,0,2,90,170,80,TL
+maple,MP-408,turned,TM-491,1,2,90,170,80,TL
+maple,MP-408,turned,TM-491,2,2,170,110,60,TL
+maple,MP-408,turned,TM-491,3,2,170,110,60,TL
+maple,MP-408,turned,TM-491,0,3,90,170,80,TL
+maple,MP-408,turned,TM-491,1,3,90,170,80,TL
+maple,MP-408,turned,TM-491,2,3,170,110,60,TL
+maple,MP-408,turned,TM-491,3,3,170,110,60,TL

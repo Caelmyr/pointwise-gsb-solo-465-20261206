@@ -1,0 +1,21 @@
+{
+  "reopenedEvents": 3,
+  "suggestedNext": {
+    "index": 1,
+    "key": "00",
+    "leaf": {
+      "key": "00",
+      "x": 0,
+      "y": 0,
+      "size": 2
+    },
+    "after": {
+      "left": 0,
+      "right": 960,
+      "leaves": 10
+    }
+  },
+  "resumedSealId": "handoff-resume-one-000.001.002.003.01.02.03.1.2.3",
+  "matchesCopyALeafAccount": true,
+  "copyASealId": "handoff-maple-four-000.001.002.003.01.02.03.1.2.3"
+}

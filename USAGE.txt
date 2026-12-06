@@ -1,17 +1,136 @@
 TILE PRESS
+==========
 
-Start with python3 -m http.server 8000 from this folder and open the desk at
-http://localhost:8000. Run the built-in checks with node --test.
+Start with `python3 -m http.server 8000` from this folder and open the desk at
+http://localhost:8000. Run the built-in checks with `node --test`
+(52 tests: the original 30 plus `test/handoff.test.mjs` covering the
+comparison, planner, three-slot carriage, archive resume and PNG encoder).
 
-Mount either gray plate and capture it. The legacy image averages each 4×4
-quarter into a single gray value. To inspect an individual source value, click
-its original pixel. Both images and the captured pixel sheet can be downloaded.
+THE TWO ORIGINAL PLATES
+-----------------------
+The Stock menu offers two physical 8x8 gray plates: Maple MP-408 and Turned
+Maple TM-491. Their old 2x2 handoff prints are identical: [100,100,84,108].
+The native maps differ in all 16 cells of the top-left 4x4 block (Turned is a
+quarter turn of Maple; total absolute cell difference 1120; witness cell
+(3,0): MP-408 = 110, TM-491 = 0). The "Two physical plates" section draws the
+two legacy prints and an amber difference map; click a difference cell to
+trace that field coordinate back to both source serials, quadrant legacy mean
+and (when a desk is open) the current leaf covering it. Comparison CSV and
+difference PNG are downloadable. Both plates are mounted/captured through the
+normal Stock -> Mount -> Capture entry and exported with the Original PNG /
+Original pixels CSV buttons (or the same files prebuilt in `handoff/`).
 
-Split a selected leaf into four. The desk tracks actual absolute gray error in
-the two upper quadrants and preserves the current leaves when the desk is saved.
-Seal a compliant cut to download the reconstructed image and per-leaf data.
+CUTTING AND THE COUNTER PLAN
+----------------------------
+Mount either plate and Capture first. The desk is born with the four original
+4x4 leaves (keys 0..3); every current partition covers all 64 original cells
+exactly once. The manual Leaf select + "Split this leaf" button applies the
+only quartering action: one leaf becomes four half-size leaves, and each new
+leaf is written with the current floor gray mean (`Math.floor(mean)`). Existing
+leaves are never touched. The quality line reports the real absolute gray
+error summed over the left half (x<4; usual cap 120) and right half (x>=4;
+usual cap 960) and the leaf count (hard ceiling 10).
 
-The legacy reader expands the sender's bitmap first and walks the pixels in the
-order of its two actual marks. It logs each decoded pixel it receives. A covered
-mark holds intake until the direction is established. Save the desk at any point
-to reopen it with its same sealed leaves, marks and page position.
+The Work order row tightens any budget (Left <=, Right <=, Leaves <=) and
+names the proposal machine (Row RR-3 marks X+/Y+, Column CR-3 Y+/X+, Covered
+CV-3 Y+/covered). The plan panel computes ONE shortest ordered continuation
+from the CURRENT leaves. A proposal is accepted only when its final cut meets
+both region budgets, the leaf budget AND the named machine's real three-slot
+walk (all 64 cells without a fourth live leaf). Each step shows the leaf to
+split and the metrics after that action. "Adopt next cut" applies one real
+split event; "Adopt all" applies the sequence as separate real events.
+Suggested actions are advice only: nothing enters the event/leaf ledger until
+adopted, and the plan is recomputed after every adoption, manual split, limit
+change or machine change. If no plan exists, the panel names the binding limit
+(current leaf count above a tightened cap, an unreachable region floor inside
+the leaf budget, or the exact slot block for the chosen reader) and offers a
+working machine switch. A sealed cut is locked; the same panel then
+re-evaluates the fixed seal for the selected machine.
+
+Known canonical answers for the seeded Maple data:
+  * Left loss 0 for Row RR-3  -> splits ['0','00']  -> final 0 / 960 / 10;
+    Row walks 64 cells, peak 3.
+  * Right loss 0 with Left <=120 for Column CR-3 -> splits ['0','1'] ->
+    final 120 / 0 / 10; Column walks 64, peak 3.
+  * The same ['0','1'] seal cannot be read by Row: it stops before cell
+    (6,0) needing leaf 11 while 00, 01, 10 still occupy the three slots.
+  * Tightening both regions to 0 needs three splits (13 leaves) and is
+    blocked by the ten-leaf ceiling; the original work is preserved.
+
+REAL THREE-SLOT CARRIAGE
+------------------------
+The "Real carriage" section is the new receiving method. It does NOT read the
+sender's expanded bitmap: after probing the two physical axis marks (the first
+probed mark is the fast scan axis, the second the slow axis), it walks every
+cell in that order, finds the sealed leaf covering the coordinate and decodes
+that leaf's written floor mean. A leaf mounts into one of three slots on its
+first cell and is released only after its last walked cell; a fourth still-live
+leaf stops the head BEFORE that cell and the return receipt records the
+current cell, the leaf to load and the previously live leaves. A covered mark
+keeps the head pending. Probe / Read next cell / Read to stop / Issue return
+receipt drive it; the ledger shows slots, load/release and live-leaf sets, and
+each issued receipt downloads a CSV (accept or blocked return). Every probe
+and step is an event in the desk file, so Save desk / Open desk (or the
+`scripts/phone-resume.mjs` CLI) resumes from the same seal, real marks and
+live leaves at the recorded position without skipping cells or completing
+early.
+
+The older "Legacy carriage intake" section remains exactly as the original
+expanded-bitmap reader and its built-in tests; it is the contrast the new
+method replaces for real handoff.
+
+PREBUILT HANDOFF PACKAGE
+------------------------
+`node scripts/handoff.mjs` regenerates `handoff/` (20 asserted artifact
+checks; `handoff/VERIFY.json` and `handoff/LINEAGE.json` summarize the
+chain). It contains:
+  * both plates' CSV/PNG exports and the comparison report/diff map;
+  * `01-maple-four-leaves.desk.json` - the common captured Maple with four
+    original leaves, from which two copies are unpacked;
+  * `02-copy-left-zero-row.*` - left-zero copy adopted as 0 then 00, sealed
+    (0/960/10), Row accept receipt (64 cells, peak 3);
+  * `03-copy-right-zero-column.*` and `03-fixed-right-zero.seal.json` -
+    right-zero copy adopted as 0 then 1, the fixed compliant seal
+    (120/0/10) handed to all three machines;
+  * `04-*row-blocked*` (return CSV/receipt), `05-*column-accept*`
+    (64/64), `06-*covered-pending*` / `06b-*one-mark*`;
+  * `07-correspondence.json/.md` - every per-cell proof checked against the
+    fixed seal bounds and means;
+  * `08-phone-column-mid.desk.json` + `09-phone-resume-*` - a 20-cell
+    mid-read saved point resumed by `node scripts/phone-resume.mjs`;
+  * `10-maple-one-split-resume.desk.json` - reopen a file with one genuine
+    split; the advice is the current-leaf step 00 and the completed account
+    equals copy A;
+  * `11/12/13-*.plan.json` - precise blocked tightenings (both-zero,
+    right-zero sent to Row, leaf cap below executed count).
+
+BROWSER E2E
+-----------
+With the server running on 8123 (or set BASE_URL), `python3 scripts/e2e_check.py`
+drives the full workflow in Chromium via Playwright and asserts every step
+above (38 checks, no console errors). In this image the bundled Chromium needs
+the avahi libraries on LD_LIBRARY_PATH; the harness used:
+  export LD_LIBRARY_PATH=/tmp/avahi/root/usr/lib/x86_64-linux-gnu:\
+/opt/pointwise-env/libs/usr/lib/x86_64-linux-gnu:\
+/opt/pointwise-env/libs/lib/x86_64-linux-gnu
+  PYTHONPATH=/opt/pointwise-env/site-packages python3 scripts/e2e_check.py
+(The /tmp/avahi libs were extracted from the Debian bookworm
+libavahi-common3/libavahi-client3 packages; on a normal machine the system
+libraries suffice and CHROME_PATH can point at any Chromium.)
+
+FILE MAP
+--------
+src/stock.mjs      physical cards, readers, limits (data unchanged)
+src/tree.mjs       8x8 coordinates, floor mean, quarter split
+src/master.mjs     mount/capture/refine/quality/seal rules
+src/receiving.mjs  original legacy expanded-bitmap carriage (preserved)
+src/carriage.mjs   NEW real 3-slot leaf-slot walk, blocks and receipts
+src/workorder.mjs  NEW tightened order normalization
+src/plan.mjs       NEW counter planner + sealed-machine evaluation
+src/compare.mjs    NEW two-plate comparison and cell trace
+src/record.mjs     CSV ledgers (legacy + rig receipts + comparison)
+src/png.mjs        dependency-free PNG encoder for headless exports
+src/archive.mjs    event-sourced save/open (order + rig events added)
+src/app.mjs        desk UI wiring
+scripts/handoff.mjs, scripts/phone-resume.mjs, scripts/e2e_check.py
+test/press.test.mjs (original 30), test/handoff.test.mjs (new 22)

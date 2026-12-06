@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-06T03:53:33.063Z",
+  "task": "gsb_solo_490_1 Tile Press handoff",
+  "checks": [
+    {
+      "name": "both legacy prints are identical [100,100,84,108]",
+      "ok": true
+    },
+    {
+      "name": "16 native cells differ, total |delta| 1120, only top-left block",
+      "ok": true
+    },
+    {
+      "name": "common file has exactly the four root leaves and raw captured",
+      "ok": true
+    },
+    {
+      "name": "left-zero/Row plan is ['0','00'] and Row walks it",
+      "ok": true
+    },
+    {
+      "name": "copy L seal account is left 0 / right 960 / 10 leaves",
+      "ok": true
+    },
+    {
+      "name": "Row reads copy L seal completely (64, peak 3, accept)",
+      "ok": true
+    },
+    {
+      "name": "right-zero/Column plan is ['0','1'] and Column walks it",
+      "ok": true
+    },
+    {
+      "name": "the same right-zero order is blocked for Row by the 4th live leaf",
+      "ok": true
+    },
+    {
+      "name": "copy R fixed seal account is left 120 / right 0 / 10 leaves",
+      "ok": true
+    },
+    {
+      "name": "Row cannot finish the fixed seal: reject at (6,0), needs 11, live 00/01/10",
+      "ok": true
+    },
+    {
+      "name": "Column reads the same fixed seal fully: accept, 64 unique cells, peak 3",
+      "ok": true
+    },
+    {
+      "name": "Covered reader stays pending with a null second mark and no receipt",
+      "ok": true
+    },
+    {
+      "name": "all three runs used the byte-identical fixed seal and identical leaf means",
+      "ok": true
+    },
+    {
+      "name": "mid-read desk is at position 20 with deterministic live leaves",
+      "ok": true
+    },
+    {
+      "name": "phone resume continues at 20 and completes all 64 on the same seal",
+      "ok": true
+    },
+    {
+      "name": "one-split file advice is exactly the remaining 00 split on current leaves",
+      "ok": true
+    },
+    {
+      "name": "the resumed path reaches the same left-zero leaf account as copy A (different desk id prefix)",
+      "ok": true
+    },
+    {
+      "name": "both regions zero is blocked with the leaf-budget reason",
+      "ok": true
+    },
+    {
+      "name": "the common four-leaf work file still has only its capture event",
+      "ok": true
+    },
+    {
+      "name": "a tightened leaf count below executed leaves blocks preserve-only",
+      "ok": true
+    }
+  ],
+  "totals": {
+    "checks": 20,
+    "passed": 20
+  },
+  "keyNumbers": {
+    "legacyMaple": [
+      100,
+      100,
+      84,
+      108
+    ],
+    "differingCells": 16,
+    "totalPlateDifference": 1120,
+    "leftZeroPlan": [
+      "0",
+      "00"
+    ],
+    "leftZeroFinal": {
+      "left": 0,
+      "right": 960,
+      "leaves": 10
+    },
+    "rightZeroPlan": [
+      "0",
+      "1"
+    ],
+    "rightZeroFinal": {
+      "left": 120,
+      "right": 0,
+      "leaves": 10
+    },
+    "rowBlock": {
+      "position": 6,
+      "x": 6,
+      "y": 0,
+      "leaf": "11",
+      "busy": [
+        "00",
+        "01",
+        "10"
+      ]
+    },
+    "columnRead": {
+      "cells": 64,
+      "peak": 3
+    }
+  }
+}

@@ -1,0 +1,1182 @@
+{
+  "parent": "handoff-maple-four-000.001.002.003.01.02.03.1.2.3",
+  "serial": "RR-3",
+  "axes": [
+    "X+",
+    "Y+"
+  ],
+  "verdict": "accept",
+  "peak": 3,
+  "slots": 3,
+  "records": [
+    {
+      "step": 1,
+      "position": 0,
+      "x": 0,
+      "y": 0,
+      "leaf": "000",
+      "value": 0,
+      "slots": 1,
+      "loaded": "000",
+      "released": "000",
+      "liveBefore": [],
+      "liveAfter": []
+    },
+    {
+      "step": 2,
+      "position": 1,
+      "x": 1,
+      "y": 0,
+      "leaf": "001",
+      "value": 0,
+      "slots": 1,
+      "loaded": "001",
+      "released": "001",
+      "liveBefore": [],
+      "liveAfter": []
+    },
+    {
+      "step": 3,
+      "position": 2,
+      "x": 2,
+      "y": 0,
+      "leaf": "01",
+      "value": 110,
+      "slots": 1,
+      "loaded": "01",
+      "released": null,
+      "liveBefore": [],
+      "liveAfter": [
+        "01"
+      ]
+    },
+    {
+      "step": 4,
+      "position": 3,
+      "x": 3,
+      "y": 0,
+      "leaf": "01",
+      "value": 110,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "01"
+      ],
+      "liveAfter": [
+        "01"
+      ]
+    },
+    {
+      "step": 5,
+      "position": 4,
+      "x": 4,
+      "y": 0,
+      "leaf": "1",
+      "value": 100,
+      "slots": 2,
+      "loaded": "1",
+      "released": null,
+      "liveBefore": [
+        "01"
+      ],
+      "liveAfter": [
+        "01",
+        "1"
+      ]
+    },
+    {
+      "step": 6,
+      "position": 5,
+      "x": 5,
+      "y": 0,
+      "leaf": "1",
+      "value": 100,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "01",
+        "1"
+      ],
+      "liveAfter": [
+        "01",
+        "1"
+      ]
+    },
+    {
+      "step": 7,
+      "position": 6,
+      "x": 6,
+      "y": 0,
+      "leaf": "1",
+      "value": 100,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "01",
+        "1"
+      ],
+      "liveAfter": [
+        "01",
+        "1"
+      ]
+    },
+    {
+      "step": 8,
+      "position": 7,
+      "x": 7,
+      "y": 0,
+      "leaf": "1",
+      "value": 100,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "01",
+        "1"
+      ],
+      "liveAfter": [
+        "01",
+        "1"
+      ]
+    },
+    {
+      "step": 9,
+      "position": 8,
+      "x": 0,
+      "y": 1,
+      "leaf": "002",
+      "value": 60,
+      "slots": 3,
+      "loaded": "002",
+      "released": "002",
+      "liveBefore": [
+        "01",
+        "1"
+      ],
+      "liveAfter": [
+        "01",
+        "1"
+      ]
+    },
+    {
+      "step": 10,
+      "position": 9,
+      "x": 1,
+      "y": 1,
+      "leaf": "003",
+      "value": 60,
+      "slots": 3,
+      "loaded": "003",
+      "released": "003",
+      "liveBefore": [
+        "01",
+        "1"
+      ],
+      "liveAfter": [
+        "01",
+        "1"
+      ]
+    },
+    {
+      "step": 11,
+      "position": 10,
+      "x": 2,
+      "y": 1,
+      "leaf": "01",
+      "value": 110,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "01",
+        "1"
+      ],
+      "liveAfter": [
+        "01",
+        "1"
+      ]
+    },
+    {
+      "step": 12,
+      "position": 11,
+      "x": 3,
+      "y": 1,
+      "leaf": "01",
+      "value": 110,
+      "slots": 2,
+      "loaded": null,
+      "released": "01",
+      "liveBefore": [
+        "01",
+        "1"
+      ],
+      "liveAfter": [
+        "1"
+      ]
+    },
+    {
+      "step": 13,
+      "position": 12,
+      "x": 4,
+      "y": 1,
+      "leaf": "1",
+      "value": 100,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1"
+      ],
+      "liveAfter": [
+        "1"
+      ]
+    },
+    {
+      "step": 14,
+      "position": 13,
+      "x": 5,
+      "y": 1,
+      "leaf": "1",
+      "value": 100,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1"
+      ],
+      "liveAfter": [
+        "1"
+      ]
+    },
+    {
+      "step": 15,
+      "position": 14,
+      "x": 6,
+      "y": 1,
+      "leaf": "1",
+      "value": 100,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1"
+      ],
+      "liveAfter": [
+        "1"
+      ]
+    },
+    {
+      "step": 16,
+      "position": 15,
+      "x": 7,
+      "y": 1,
+      "leaf": "1",
+      "value": 100,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1"
+      ],
+      "liveAfter": [
+        "1"
+      ]
+    },
+    {
+      "step": 17,
+      "position": 16,
+      "x": 0,
+      "y": 2,
+      "leaf": "02",
+      "value": 90,
+      "slots": 2,
+      "loaded": "02",
+      "released": null,
+      "liveBefore": [
+        "1"
+      ],
+      "liveAfter": [
+        "1",
+        "02"
+      ]
+    },
+    {
+      "step": 18,
+      "position": 17,
+      "x": 1,
+      "y": 2,
+      "leaf": "02",
+      "value": 90,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1",
+        "02"
+      ],
+      "liveAfter": [
+        "1",
+        "02"
+      ]
+    },
+    {
+      "step": 19,
+      "position": 18,
+      "x": 2,
+      "y": 2,
+      "leaf": "03",
+      "value": 170,
+      "slots": 3,
+      "loaded": "03",
+      "released": null,
+      "liveBefore": [
+        "1",
+        "02"
+      ],
+      "liveAfter": [
+        "1",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "step": 20,
+      "position": 19,
+      "x": 3,
+      "y": 2,
+      "leaf": "03",
+      "value": 170,
+      "slots": 3,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1",
+        "02",
+        "03"
+      ],
+      "liveAfter": [
+        "1",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "step": 21,
+      "position": 20,
+      "x": 4,
+      "y": 2,
+      "leaf": "1",
+      "value": 100,
+      "slots": 3,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1",
+        "02",
+        "03"
+      ],
+      "liveAfter": [
+        "1",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "step": 22,
+      "position": 21,
+      "x": 5,
+      "y": 2,
+      "leaf": "1",
+      "value": 100,
+      "slots": 3,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1",
+        "02",
+        "03"
+      ],
+      "liveAfter": [
+        "1",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "step": 23,
+      "position": 22,
+      "x": 6,
+      "y": 2,
+      "leaf": "1",
+      "value": 100,
+      "slots": 3,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1",
+        "02",
+        "03"
+      ],
+      "liveAfter": [
+        "1",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "step": 24,
+      "position": 23,
+      "x": 7,
+      "y": 2,
+      "leaf": "1",
+      "value": 100,
+      "slots": 3,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1",
+        "02",
+        "03"
+      ],
+      "liveAfter": [
+        "1",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "step": 25,
+      "position": 24,
+      "x": 0,
+      "y": 3,
+      "leaf": "02",
+      "value": 90,
+      "slots": 3,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1",
+        "02",
+        "03"
+      ],
+      "liveAfter": [
+        "1",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "step": 26,
+      "position": 25,
+      "x": 1,
+      "y": 3,
+      "leaf": "02",
+      "value": 90,
+      "slots": 3,
+      "loaded": null,
+      "released": "02",
+      "liveBefore": [
+        "1",
+        "02",
+        "03"
+      ],
+      "liveAfter": [
+        "1",
+        "03"
+      ]
+    },
+    {
+      "step": 27,
+      "position": 26,
+      "x": 2,
+      "y": 3,
+      "leaf": "03",
+      "value": 170,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1",
+        "03"
+      ],
+      "liveAfter": [
+        "1",
+        "03"
+      ]
+    },
+    {
+      "step": 28,
+      "position": 27,
+      "x": 3,
+      "y": 3,
+      "leaf": "03",
+      "value": 170,
+      "slots": 2,
+      "loaded": null,
+      "released": "03",
+      "liveBefore": [
+        "1",
+        "03"
+      ],
+      "liveAfter": [
+        "1"
+      ]
+    },
+    {
+      "step": 29,
+      "position": 28,
+      "x": 4,
+      "y": 3,
+      "leaf": "1",
+      "value": 100,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1"
+      ],
+      "liveAfter": [
+        "1"
+      ]
+    },
+    {
+      "step": 30,
+      "position": 29,
+      "x": 5,
+      "y": 3,
+      "leaf": "1",
+      "value": 100,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1"
+      ],
+      "liveAfter": [
+        "1"
+      ]
+    },
+    {
+      "step": 31,
+      "position": 30,
+      "x": 6,
+      "y": 3,
+      "leaf": "1",
+      "value": 100,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "1"
+      ],
+      "liveAfter": [
+        "1"
+      ]
+    },
+    {
+      "step": 32,
+      "position": 31,
+      "x": 7,
+      "y": 3,
+      "leaf": "1",
+      "value": 100,
+      "slots": 1,
+      "loaded": null,
+      "released": "1",
+      "liveBefore": [
+        "1"
+      ],
+      "liveAfter": []
+    },
+    {
+      "step": 33,
+      "position": 32,
+      "x": 0,
+      "y": 4,
+      "leaf": "2",
+      "value": 84,
+      "slots": 1,
+      "loaded": "2",
+      "released": null,
+      "liveBefore": [],
+      "liveAfter": [
+        "2"
+      ]
+    },
+    {
+      "step": 34,
+      "position": 33,
+      "x": 1,
+      "y": 4,
+      "leaf": "2",
+      "value": 84,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2"
+      ],
+      "liveAfter": [
+        "2"
+      ]
+    },
+    {
+      "step": 35,
+      "position": 34,
+      "x": 2,
+      "y": 4,
+      "leaf": "2",
+      "value": 84,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2"
+      ],
+      "liveAfter": [
+        "2"
+      ]
+    },
+    {
+      "step": 36,
+      "position": 35,
+      "x": 3,
+      "y": 4,
+      "leaf": "2",
+      "value": 84,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2"
+      ],
+      "liveAfter": [
+        "2"
+      ]
+    },
+    {
+      "step": 37,
+      "position": 36,
+      "x": 4,
+      "y": 4,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": "3",
+      "released": null,
+      "liveBefore": [
+        "2"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 38,
+      "position": 37,
+      "x": 5,
+      "y": 4,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 39,
+      "position": 38,
+      "x": 6,
+      "y": 4,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 40,
+      "position": 39,
+      "x": 7,
+      "y": 4,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 41,
+      "position": 40,
+      "x": 0,
+      "y": 5,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 42,
+      "position": 41,
+      "x": 1,
+      "y": 5,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 43,
+      "position": 42,
+      "x": 2,
+      "y": 5,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 44,
+      "position": 43,
+      "x": 3,
+      "y": 5,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 45,
+      "position": 44,
+      "x": 4,
+      "y": 5,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 46,
+      "position": 45,
+      "x": 5,
+      "y": 5,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 47,
+      "position": 46,
+      "x": 6,
+      "y": 5,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 48,
+      "position": 47,
+      "x": 7,
+      "y": 5,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 49,
+      "position": 48,
+      "x": 0,
+      "y": 6,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 50,
+      "position": 49,
+      "x": 1,
+      "y": 6,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 51,
+      "position": 50,
+      "x": 2,
+      "y": 6,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 52,
+      "position": 51,
+      "x": 3,
+      "y": 6,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 53,
+      "position": 52,
+      "x": 4,
+      "y": 6,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 54,
+      "position": 53,
+      "x": 5,
+      "y": 6,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 55,
+      "position": 54,
+      "x": 6,
+      "y": 6,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 56,
+      "position": 55,
+      "x": 7,
+      "y": 6,
+      "leaf": "3",
+      "value": 108,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 57,
+      "position": 56,
+      "x": 0,
+      "y": 7,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 58,
+      "position": 57,
+      "x": 1,
+      "y": 7,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 59,
+      "position": 58,
+      "x": 2,
+      "y": 7,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "step": 60,
+      "position": 59,
+      "x": 3,
+      "y": 7,
+      "leaf": "2",
+      "value": 84,
+      "slots": 2,
+      "loaded": null,
+      "released": "2",
+      "liveBefore": [
+        "2",
+        "3"
+      ],
+      "liveAfter": [
+        "3"
+      ]
+    },
+    {
+      "step": 61,
+      "position": 60,
+      "x": 4,
+      "y": 7,
+      "leaf": "3",
+      "value": 108,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "3"
+      ],
+      "liveAfter": [
+        "3"
+      ]
+    },
+    {
+      "step": 62,
+      "position": 61,
+      "x": 5,
+      "y": 7,
+      "leaf": "3",
+      "value": 108,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "3"
+      ],
+      "liveAfter": [
+        "3"
+      ]
+    },
+    {
+      "step": 63,
+      "position": 62,
+      "x": 6,
+      "y": 7,
+      "leaf": "3",
+      "value": 108,
+      "slots": 1,
+      "loaded": null,
+      "released": null,
+      "liveBefore": [
+        "3"
+      ],
+      "liveAfter": [
+        "3"
+      ]
+    },
+    {
+      "step": 64,
+      "position": 63,
+      "x": 7,
+      "y": 7,
+      "leaf": "3",
+      "value": 108,
+      "slots": 1,
+      "loaded": null,
+      "released": "3",
+      "liveBefore": [
+        "3"
+      ],
+      "liveAfter": []
+    }
+  ],
+  "blocked": null
+}

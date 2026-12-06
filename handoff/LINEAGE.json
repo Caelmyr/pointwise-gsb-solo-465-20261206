@@ -1,0 +1,173 @@
+{
+  "sourceCards": [
+    {
+      "key": "maple",
+      "serial": "MP-408",
+      "name": "Maple",
+      "legacy": [
+        100,
+        100,
+        84,
+        108
+      ],
+      "nativeCells": 64
+    },
+    {
+      "key": "turned",
+      "serial": "TM-491",
+      "name": "Turned Maple",
+      "legacy": [
+        100,
+        100,
+        84,
+        108
+      ],
+      "differsFromMapleCells": 16,
+      "totalAbsDifference": 1120
+    }
+  ],
+  "commonFile": {
+    "file": "01-maple-four-leaves.desk.json",
+    "deskId": "handoff-maple-four",
+    "key": "maple",
+    "events": [
+      [
+        "capture"
+      ]
+    ],
+    "leaves": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "note": "One captured Maple with the four original 4x4 leaves; both shift copies are unpacked from this exact file."
+  },
+  "copyLeftRow": {
+    "desk": "02-copy-left-zero-row.desk.json",
+    "readDesk": "02-copy-left-zero-row.read.desk.json",
+    "order": {
+      "left": 0,
+      "right": 960,
+      "leaves": 10,
+      "reader": "row"
+    },
+    "adopted": [
+      "0",
+      "00"
+    ],
+    "sealId": "handoff-maple-four-000.001.002.003.01.02.03.1.2.3",
+    "source": "MP-408",
+    "account": {
+      "left": 0,
+      "right": 960,
+      "leaves": 10
+    },
+    "rowRead": {
+      "file": "02-row-accept.receipt.csv",
+      "verdict": "accept",
+      "cells": 64,
+      "peak": 3
+    }
+  },
+  "copyRightColumn": {
+    "desk": "03-copy-right-zero-column.desk.json",
+    "sealFile": "03-fixed-right-zero.seal.json",
+    "order": {
+      "left": 120,
+      "right": 0,
+      "leaves": 10,
+      "reader": "column"
+    },
+    "adopted": [
+      "0",
+      "1"
+    ],
+    "sealId": "handoff-maple-four-00.01.02.03.10.11.12.13.2.3",
+    "source": "MP-408",
+    "account": {
+      "left": 120,
+      "right": 0,
+      "leaves": 10
+    },
+    "machines": [
+      {
+        "reader": "RR-3 row",
+        "desk": "04-fixed-seal-row-blocked.desk.json",
+        "receipt": "04-fixed-seal-row.return.csv",
+        "verdict": "reject",
+        "readCells": 6,
+        "block": {
+          "position": 6,
+          "x": 6,
+          "y": 0,
+          "leaf": "11",
+          "busy": [
+            "00",
+            "01",
+            "10"
+          ],
+          "slots": 3,
+          "serial": "RR-3"
+        }
+      },
+      {
+        "reader": "CR-3 column",
+        "desk": "05-fixed-seal-column-accept.desk.json",
+        "receipt": "05-fixed-seal-column.receipt.csv",
+        "verdict": "accept",
+        "readCells": 64,
+        "peak": 3
+      },
+      {
+        "reader": "CV-3 covered",
+        "desk": "06-fixed-seal-covered-pending.desk.json",
+        "state": "06-covered-pending.state.json",
+        "reads": [
+          "Y+",
+          null
+        ],
+        "status": "pending"
+      }
+    ]
+  },
+  "phoneResume": {
+    "mid": "08-phone-column-mid.desk.json",
+    "resumed": "09-phone-resume-column-complete.desk.json",
+    "proof": "09-resume-proof.json",
+    "midPosition": 20,
+    "finalCells": 64,
+    "sameSeal": true
+  },
+  "oneSplitResume": {
+    "file": "10-maple-one-split-resume.desk.json",
+    "events": [
+      [
+        "capture"
+      ],
+      [
+        "split",
+        "0"
+      ],
+      [
+        "order",
+        {
+          "left": 0,
+          "right": 960,
+          "leaves": 10,
+          "reader": "row"
+        }
+      ]
+    ],
+    "advice": [
+      "00"
+    ],
+    "completedSealId": "handoff-resume-one-000.001.002.003.01.02.03.1.2.3",
+    "matchesCopyALeafAccount": true
+  },
+  "blockedTightenings": [
+    "11-infeasible-both-zero.plan.json",
+    "12-planner-right-zero-row-block.plan.json",
+    "13-tightened-leaf-over-current.plan.json"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "handoff-maple-four",
+  "key": "maple",
+  "events": [
+    [
+      "capture"
+    ]
+  ]
+}

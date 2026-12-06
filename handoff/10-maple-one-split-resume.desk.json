@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "handoff-resume-one",
+  "key": "maple",
+  "events": [
+    [
+      "capture"
+    ],
+    [
+      "split",
+      "0"
+    ],
+    [
+      "order",
+      {
+        "left": 0,
+        "right": 960,
+        "leaves": 10,
+        "reader": "row"
+      }
+    ]
+  ]
+}

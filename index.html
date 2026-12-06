@@ -1,22 +1,50 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tile Press</title><link rel="stylesheet" href="desk.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tile Press</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23f7f7ef'/%3E%3Crect x='0' y='0' width='4' height='4' fill='%23263c32'/%3E%3Crect x='4' y='0' width='4' height='4' fill='%23b9c1ad'/%3E%3Crect x='0' y='4' width='4' height='4' fill='%23848484'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%236c6c6c'/%3E%3C/svg%3E"><link rel="stylesheet" href="desk.css"></head>
 <body>
-<header><div><h1>Tile Press</h1><p>Gray plate cutting and carriage intake</p></div><div class="controls"><button id="save">Save desk</button><label class="file">Open desk<input id="open" type="file" accept=".json,application/json"></label></div></header>
+<header><div><h1>Tile Press</h1><p>Gray plate cutting, continuation planning and three-slot carriage intake</p></div><div class="controls"><button id="save">Save desk</button><label class="file">Open desk<input id="open" type="file" accept=".json,application/json"></label></div></header>
 <main>
  <p id="notice" role="status" aria-live="polite"></p>
  <section aria-labelledby="plate-title"><div class="section-title"><h2 id="plate-title">Original plate</h2><div class="controls"><label>Stock <select id="stock"></select></label><button id="mount">Mount</button><button class="primary" id="capture">Capture</button></div></div>
   <div class="plates"><figure><figcaption>Original · 8 × 8</figcaption><canvas id="original" width="8" height="8" aria-label="Original plate"></canvas></figure><figure><figcaption>Current cut · 8 × 8</figcaption><div class="canvas-wrap"><canvas id="rebuild" width="8" height="8" aria-label="Reconstructed thumbnail"></canvas><div id="leaf-outline" aria-hidden="true"></div></div></figure><figure><figcaption>Legacy · 2 × 2</figcaption><canvas id="legacy" width="2" height="2" aria-label="Legacy average print"></canvas></figure></div>
   <div class="controls"><output id="plate-id"></output><output id="sample-reading"></output><button id="legacy-png">Legacy PNG</button><button id="original-png">Original PNG</button><button id="raw-csv">Original pixels CSV</button></div>
  </section>
+
+ <section aria-labelledby="compare-title"><div class="section-title"><h2 id="compare-title">Two physical plates · old 2×2 handoff vs native image</h2><div class="controls"><button id="cmp-csv">Comparison CSV</button><button id="cmp-png">Difference map PNG</button></div></div>
+  <div class="plates compare-grid"><figure><figcaption id="cmp-cap-maple">MP-408 Maple · legacy 2×2</figcaption><canvas id="cmp-legacy-maple" width="2" height="2" aria-label="Maple legacy average print"></canvas></figure><figure><figcaption id="cmp-cap-turned">TM-491 Turned Maple · legacy 2×2</figcaption><canvas id="cmp-legacy-turned" width="2" height="2" aria-label="Turned Maple legacy average print"></canvas></figure><figure><figcaption>Native 8×8 differences · amber = different cell</figcaption><canvas id="cmp-diff" width="8" height="8" aria-label="Maple versus Turned differing cells"></canvas></figure></div>
+  <p id="cmp-summary" class="compare-summary"></p>
+  <p id="cmp-trace" class="trace" role="status" aria-live="polite">Click a cell on the difference map to trace that field coordinate back to both physical source plates.</p>
+ </section>
+
  <section aria-labelledby="cut-title"><div class="section-title"><h2 id="cut-title">Cut the plate</h2><output id="quality" aria-live="polite"></output></div>
-  <div class="controls cut-controls"><label>Leaf <select id="leaf"></select></label><button id="split">Split this leaf</button></div>
+  <div class="order-box">
+   <h3>Work order and counter continuation proposal</h3>
+   <div class="controls order-controls">
+    <label>Left loss ≤ <input id="order-left" type="number" min="0" max="120" step="1" value="120" inputmode="numeric"></label>
+    <label>Right loss ≤ <input id="order-right" type="number" min="0" max="960" step="1" value="960" inputmode="numeric"></label>
+    <label>Leaves ≤ <input id="order-leaves" type="number" min="1" max="10" step="1" value="10" inputmode="numeric"></label>
+    <label>Proposal machine <select id="order-reader"></select></label>
+    <button id="order-reset" type="button">Reset usual limits</button>
+   </div>
+   <div id="plan-panel" aria-live="polite"></div>
+  </div>
+  <div class="controls cut-controls"><label>Manual leaf <select id="leaf"></select></label><button id="split">Split this leaf (quarter action)</button></div>
   <div class="controls"><button class="primary" id="seal">Seal this cut</button><button id="tiles-csv">Sealed leaves CSV</button><button id="rebuild-png">Sealed PNG</button><output id="seal-id"></output></div>
  </section>
- <section aria-labelledby="intake-title"><div class="section-title"><h2 id="intake-title">Legacy carriage intake</h2><div class="controls"><label>Carriage <select id="reader"></select></label><button id="fit">Fit sealed plate</button></div></div>
+
+ <section aria-labelledby="intake-title"><div class="section-title"><h2 id="intake-title">Legacy carriage intake (expanded bitmap)</h2><div class="controls"><label>Carriage <select id="reader"></select></label><button id="fit">Fit sealed plate</button></div></div>
   <div class="stats"><div><span>Physical axis marks</span><output id="axes">— / —</output></div><div><span>Pixels read</span><output id="progress">0 / 64</output></div><div><span>Peak decoded-pixel slots</span><output id="peak">0 / 3</output></div><div><span>Intake</span><output id="verdict">Awaiting plate</output></div></div>
   <div class="controls"><button id="probe">Probe next mark</button><button id="step">Read next pixel</button><button id="finish">Read to stop</button><button class="primary" id="issue">Issue intake receipt</button></div>
   <p id="reading"></p>
   <div id="receipts" aria-label="Issued intake receipts"></div>
   <details><summary>Current pixel ledger</summary><div class="ledger-wrap"><table><thead><tr><th>Step</th><th>Pixel (x,y)</th><th>Leaf</th><th>Gray</th><th>Slots</th><th>Released leaf</th></tr></thead><tbody id="ledger"></tbody></table></div></details>
+ </section>
+
+ <section aria-labelledby="rig-title"><div class="section-title"><h2 id="rig-title">Real carriage · three-slot leaf intake</h2><div class="controls"><label>Carriage <select id="rig-reader"></select></label><button class="primary" id="rig-fit">Fit sealed plate</button><button id="rig-save">Save intake point (.json)</button></div></div>
+  <div class="stats"><div><span>Physical axis marks</span><output id="rig-axes">— / —</output></div><div><span>Cells walked</span><output id="rig-progress">0 / 64</output></div><div><span>Peak slots</span><output id="rig-peak">0 / 3</output></div><div><span>Intake</span><output id="rig-verdict">Awaiting seal</output></div></div>
+  <div class="controls"><button id="rig-probe">Probe next mark</button><button id="rig-step">Read next cell</button><button id="rig-finish">Read to stop / block</button><button class="primary" id="rig-issue">Issue return receipt</button></div>
+  <p id="rig-reading"></p>
+  <div id="rig-receipts" aria-label="Issued real-carriage receipts"></div>
+  <details open><summary>Current real slot ledger</summary><div class="ledger-wrap"><table><thead><tr><th>Step</th><th>Cell (x,y)</th><th>Leaf</th><th>Leaf mean</th><th>Slots</th><th>Loaded</th><th>Released</th><th>Live after</th></tr></thead><tbody id="rig-ledger"></tbody></table></div></details>
+  <p class="hint">New reading method: the head walks every original cell in fast/slow axis order, locates the sealed leaf covering the coordinate and decodes that leaf's written floor mean. It never borrows the sender's expanded whole image. A leaf holds one slot from its first cell until its last cell is read; with three slots a fourth live leaf stops the head before that cell and the return receipt names the current cell, the leaf to load and the leaves still live. A covered mark keeps intake pending. Save after a mark or a stretch of cells; reopen the desk file (or read it on a phone) to resume from the same seal, real marks and live leaves.</p>
  </section>
 </main><script type="module" src="src/app.mjs"></script></body></html>

@@ -1,0 +1,148 @@
+{
+  "status": "blocked",
+  "kind": "limits",
+  "order": {
+    "left": 120,
+    "right": 0,
+    "leaves": 10,
+    "reader": "row"
+  },
+  "readerKey": "row",
+  "current": {
+    "pixels": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      84,
+      84,
+      84,
+      84,
+      108,
+      108,
+      108,
+      108,
+      84,
+      84,
+      84,
+      84,
+      108,
+      108,
+      108,
+      108,
+      84,
+      84,
+      84,
+      84,
+      108,
+      108,
+      108,
+      108,
+      84,
+      84,
+      84,
+      84,
+      108,
+      108,
+      108,
+      108
+    ],
+    "left": 640,
+    "right": 960,
+    "leaves": 4
+  },
+  "reasons": [
+    "Row reader RR-3 stops before cell (6,0) (walk position 6): it must mount leaf 11, but leaves 00, 01, 10 are still live and already occupy all 3 slots.",
+    "Switch the proposal machine to Column reader CR-3 (fast axis Y+): the same compliant cut walks all 64 cells with peak 3/3 slots."
+  ],
+  "block": {
+    "readerKey": "row",
+    "serial": "RR-3",
+    "label": "Row reader",
+    "at": {
+      "position": 6,
+      "x": 6,
+      "y": 0
+    },
+    "needLeaf": "11",
+    "busy": [
+      "00",
+      "01",
+      "10"
+    ],
+    "slots": 3,
+    "message": "Row reader RR-3 stops before cell (6,0) (walk position 6): it must mount leaf 11, but leaves 00, 01, 10 are still live and already occupy all 3 slots."
+  },
+  "alternatives": [
+    {
+      "readerKey": "column",
+      "serial": "CR-3",
+      "label": "Column reader",
+      "marks": [
+        "Y+",
+        "X+"
+      ],
+      "peak": 3,
+      "read": 64
+    },
+    {
+      "readerKey": "covered",
+      "serial": "CV-3",
+      "label": "Covered reader",
+      "marks": [
+        "Y+",
+        null
+      ],
+      "pending": true
+    }
+  ],
+  "closest": {
+    "left": 120,
+    "right": 0,
+    "leaves": 10,
+    "walk": {
+      "complete": false,
+      "pending": false,
+      "blocked": {
+        "position": 6,
+        "x": 6,
+        "y": 0,
+        "leaf": "11",
+        "busy": [
+          "00",
+          "01",
+          "10"
+        ],
+        "slots": 3
+      }
+    }
+  }
+}

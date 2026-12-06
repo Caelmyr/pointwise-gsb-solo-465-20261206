@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "handoff-maple-four",
+  "key": "maple",
+  "events": [
+    [
+      "capture"
+    ],
+    [
+      "order",
+      {
+        "left": 0,
+        "right": 960,
+        "leaves": 10,
+        "reader": "row"
+      }
+    ],
+    [
+      "split",
+      "0"
+    ],
+    [
+      "split",
+      "00"
+    ],
+    [
+      "seal"
+    ],
+    [
+      "rig-fit",
+      "row"
+    ],
+    [
+      "rig-probe"
+    ],
+    [
+      "rig-probe"
+    ],
+    [
+      "rig-finish"
+    ],
+    [
+      "rig-issue"
+    ]
+  ]
+}
